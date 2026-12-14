@@ -1,0 +1,19 @@
+# 公開しないもの
+tools/
+確認*.jpg
+文字の指示文.md
+演出の指示文.md
+素材_文字/
+素材_演出/
+# ChatGPT の文字に置きかわって、使っていない立体文字
+assets/t3/cut045.webp
+assets/t3/cut046.webp
+assets/t3/cut047.webp
+assets/t3/cut048.webp
+assets/t3/cut049.webp
+assets/t3/cut051.webp
+assets/t3/cut052.webp
+assets/t3/cut053.webp
+assets/t3/cut055.webp
+assets/t3/reach063.webp
+assets/t3/yaku073.webp
