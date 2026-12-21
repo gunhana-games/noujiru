@@ -97,6 +97,19 @@ window.NOUJIRU = {
     rain: 18,      // 復活で湧く玉
     blastMul: 1.9  // 復活の爆発の大きさ
   },
+  // ---- 月額メンバーのおまけ ----
+  // ドバドバモード（ごはんプランから）。ここに書いた数だけ、上の数と入れかわる。記録は、ふつうとは別に残る
+  doba: {
+    balls: { start: 108, gold: 8, water: 1, rainbowChance: 1 },
+    startStock: 5,
+    refill: { below: 30, n: 48, times: 12 },   // times=補給の回数の上限。上限がないと、いつまでも結果まで行けない
+    rushStart: true,   // 最初のタップから 脳汁RUSH
+    tierRate: 0.5,     // 段階が上がるまでの連鎖数を、この倍率にする（半分＝2倍の速さで上がる）
+    slot: { weights: { miss: 0.12, near: 0.14, tama: 0.22, oi: 0.20, bai: 0.17, kin: 0.08, all: 0.07 } }
+  },
+  // 新しい当たり演出（ごはんプランから）。rate=当たりの時にどちらかが出る率、count=カウントダウンの1つの長さ（秒）、
+  // shutWait=シャッターが閉まってから光がもれるまで（秒）、shutLeak=光がもれてから開くまで（秒）
+  nw: { rate: 0.22, count: 0.72, shutWait: 0.85, shutLeak: 0.7 },
   // 節目の褒め言葉（at=連鎖数）。数は少なく
   praise: [
     { at: 50, s: "うますぎ！" }, { at: 150, s: "天才！" }, { at: 350, s: "神！" }, { at: 700, s: "伝説！" }
