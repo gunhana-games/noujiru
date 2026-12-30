@@ -29,6 +29,7 @@
 | 書体 Shippori Mincho B1（極太の明朝。立体文字の絵にだけ使用） | The Shippori Mincho Project Authors | SIL Open Font License 1.1 | https://github.com/google/fonts/tree/main/ofl/shipporiminchob1 |
 | 書体 RocknRoll One（丸い太字。立体文字の絵にだけ使用） | The RocknRoll Project Authors | SIL Open Font License 1.1 | https://github.com/google/fonts/tree/main/ofl/rocknrollone |
 | 書体 Potta One（筆ペン。立体文字の絵にだけ使用） | The Potta Project Authors | SIL Open Font License 1.1 | https://github.com/google/fonts/tree/main/ofl/pottaone |
+| 中国語・韓国語の画面の書体 と、言語版の立体文字の書体：Noto Sans SC・Noto Serif SC・ZCOOL KuaiLe・ZCOOL QingKe HuangYou・Ma Shan Zheng／Black Han Sans・Jua・Nanum Myeongjo・Nanum Gothic ほか | 各プロジェクトの作者 | SIL OFL 1.1 | https://github.com/google/fonts/tree/main/ofl |
 | BGM「1-UP Nightclub」（音量を -18 LUFS にそろえ、96kbps に変換） | neonarkade | CC0 | https://opengameart.org/content/1-up-nightclub |
 | 効果音「85 Short music jingles」から3個（jingles_HIT09／HIT11／HIT15） | Kenney（www.kenney.nl） | CC0 | https://opengameart.org/content/85-short-music-jingles |
 | 効果音「Sci-fi sounds」（explosionCrunch_000／lowFrequency_explosion_000・001／forceField_000／impactMetal_001〜003） | Kenney | CC0 | https://opengameart.org/content/sci-fi-sounds |
@@ -147,3 +148,9 @@
 - 合言葉がない人の遊び（当たりやすさ・玉の数・記録）は、おまけを入れる前と同じ。
 - 確認用：`__njForce = {kind:"bai", col:2, heat:3, hc:3, sup:false, nw:"cd"}` でカウントダウン、`nw:"sh"` でシャッター。
 - 絵はコードで描いた物と、前からある立体の数字だけ。新しい素材は使っていない。
+
+## 英語・中国語・韓国語（2026-12-30）
+
+- 言葉は `lang/`（元は `アプリ/tools/lang/dict/noujiru/_make.py`。直したら `tools/lang/build.py noujiru`）。日本語の時は、その言語の物を読まない。
+- 立体の文字は、`python -X utf8 tools/build_text3d_lang.py <書体のフォルダ> <作業フォルダ> en|zh|ko` で `assets/t3/<言語>/` と `t3-<言語>.js` を作る（`--only=revive` で一部だけ描き直す）。1言語 1〜1.5MB。
+- 英語の数字は 1.23M の形（K・M・B・T…）。

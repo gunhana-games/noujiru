@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script src="lang/lang.js?v=48a94f8"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>脳汁ドバドバ</title>
 <!-- 検索やSNSで表示される説明・カード画像 -->
@@ -621,6 +622,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
     <button class="btn" id="startBtn">あそぶ</button>
     <div class="row2"><button class="toggle" id="calmBtn">光：ふつう</button><button class="toggle" id="omkBtn">★ メンバーのおまけ</button></div>
     <p class="note">画面が強く光ります。光が苦手な人は「光：ひかえめ」に。<br>音が出ます。</p>
+    <div data-gh-lang style="margin-top:12px"></div>
     <div class="links"><a class="gh-howto-open" href="#gh-howto">遊び方とコツ</a><a href="https://gunhana.com/">ほかのゲームも遊ぶ</a></div>
     <div data-gh-member></div>
   </section>
@@ -667,6 +669,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
 <script src="scenes.js?v=47"></script>
 <script src="font.js?v=46"></script>
 <script src="t3.js?v=46"></script>
+<script>if (window.ghLang && ghLang.id !== "ja") document.write('<script src="t3-' + ghLang.id + '.js?v=1"><\/script>');</script><!-- 立体の文字の、その言語の絵 -->
 <script src="fx.js?v=46"></script>
 <script src="audio.js?v=46"></script>
 <!-- ファイルを直したら ?v= の数字を1つ増やすと、古いものが残らない -->
@@ -913,7 +916,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
   var SHINE = { cut: 1, yaku: 1, reach: 1, revive: 1, praise: 1, logo: 2, rank: 1 };   // 光の筋が走る組（2 はくり返し）
   function t3html(grp, s, hh, maxW) {
     var m = T3[grp + ":" + s]; if (!m) return null;
-    hh *= U;
+    hh *= U * (m[4] || 1);   // m[4] は、ほかの言語の絵だけにある（2段の文字などの、高さの倍率）
     var P = m[3] || 0, tw = (m[1] - P * 2) / (m[2] - P * 2);
     if (maxW && tw * hh > maxW) hh = maxW / tw;
     var x = t3img(m, hh);
@@ -1010,7 +1013,17 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
 
   // ---------- 数字の書き方（万・億・兆…） ----------
   var UNITS = [[1e68, "無量大数"], [1e64, "不可思議"], [1e60, "那由他"], [1e56, "阿僧祇"], [1e52, "恒河沙"], [1e48, "極"], [1e44, "載"], [1e40, "正"], [1e36, "澗"], [1e32, "溝"], [1e28, "穣"], [1e24, "秭"], [1e20, "垓"], [1e16, "京"], [1e12, "兆"], [1e8, "億"], [1e4, "万"]];
+  // ほかの言語の時の単位。英語は3けたごと（1.23M など）
+  var UNL = { zh: "无量大数 不可思议 那由他 阿僧祇 恒河沙 极 载 正 涧 沟 穰 秭 垓 京 兆 亿 万", ko: "무량대수 불가사의 나유타 아승기 항하사 극 재 정 간 구 양 자 해 경 조 억 만" }[ghLang.id];
+  if (UNL) UNL.split(" ").forEach(function (u, i) { UNITS[i][1] = u; });
+  var UEN = "K M B T Qa Qi Sx Sp Oc No Dc Ud Dd Td Qd QiD SxD SpD OcD NoD Vg".split(" ");
+  function fmtEn(n) {
+    if (n < 1000) return String(Math.floor(n));
+    var i = -1; while (n >= 1000 && i < UEN.length - 1) { n /= 1000; i++; }
+    n = Math.min(9999, n); var d = n < 10 ? 100 : n < 100 ? 10 : 1; return Math.floor(n * d) / d + UEN[i];
+  }
   function fmt(n) {
+    if (ghLang.id === "en") return fmtEn(n);
     if (n < 10000) return String(Math.floor(n));
     for (var i = 0; i < UNITS.length; i++) {
       if (n >= UNITS[i][0]) {
@@ -1231,7 +1244,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
   }
   // ---- 脳汁RUSH：大当たりの後の、当たりやすい時間 ----
   function drawRush() {
-    t3s($("rushN"), String(rush.n), 26); $("rushN").insertAdjacentHTML("beforeend", t3html("lbl", "連チャン", 24) || "連チャン");
+    t3s($("rushN"), String(rush.n), 26); $("rushN").insertAdjacentHTML("beforeend", (window.ghLang && ghLang.id === "en" ? '<span style="display:inline-block;width:9px"></span>' : "") + (t3html("lbl", "連チャン", 24) || "連チャン"));
   }
   function startRush() {
     if (rush) { rush.n++; rush.t = Math.min(C.rush.max, rush.t + C.rush.add); drawRush(); return; }
@@ -1488,7 +1501,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
     var zl = rnd(0.16, 0.84 - zw);
     revive = { t: 0, ph: rnd(0, 2), sp: R.speed[n], zl: zl, zr: zl + zw, u: 0, done: false, lastSide: 0 };
     $("aimZone").style.left = (zl * 100) + "%"; $("aimZone").style.width = (zw * 100) + "%";
-    $("reviveGoal").innerHTML = "「<b>" + nextName() + "</b>」まで あと <b>" + (nextAt() - chain) + "</b> 連鎖";
+    $("reviveGoal").innerHTML = T("「<b>" + nextName() + "</b>」まで あと <b>" + (nextAt() - chain) + "</b> 連鎖");
     $("push").className = ""; $("revive").hidden = false; reAnim($("reviveTitle"), "x");
     $("tip").hidden = true; $("chainBox").classList.add("dim"); stage.classList.add("revive");
     $("yaku").className = ""; $("cutin").className = ""; $("band").className = ""; $("yakuImg").className = ""; $("praise").className = "";
@@ -1561,7 +1574,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
     state = "finish"; finishT = 0; darkTo = 0;
     $("revive").hidden = true; $("slot").hidden = true; $("tip").hidden = true; slot = null; holds = 0; holdQ = []; lampAlert = 0; rush = null; stage.classList.remove("rush", "frz", "rattle"); $("count").className = ""; $("shutLeak").className = ""; revive = null;
     stage.classList.add("shut");
-    $("shutText").innerHTML = (t3html("shut", reason, 84, stageW() * 0.9) || reason || "しゅうりょう") + (rem <= 6 ? "<small>「" + nextName() + "」まで あと" + rem + "連鎖…</small>" : "");
+    $("shutText").innerHTML = (t3html("shut", reason, 84, stageW() * 0.9) || reason || "しゅうりょう") + (rem <= 6 ? "<small>" + T("「" + nextName() + "」まで あと" + rem + "連鎖…") + "</small>" : "");
     $("shutText").className = "";
     audio.heart(false); audio.bgm(0, 1);
     setTimeout(function () { audio.play("shut", 1); audio.play("down", 0.6); shake = 26; buzz(80); reAnim($("shutText"), "go"); }, 260);
@@ -1707,7 +1720,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
       if (key !== lastNext) {
         lastNext = key;
         var ni = $("nextInfo");
-        ni.innerHTML = "「" + nextName() + "」まで あと<b>" + rem + "</b>連鎖";
+        ni.innerHTML = T("「" + nextName() + "」まで あと<b>" + rem + "</b>連鎖");
         ni.className = rem <= 3 && chain > 0 ? "hot" : "";
       }
     }
@@ -2137,7 +2150,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
   $("shareBtn").addEventListener("click", function () {
     var R = C.ranks[Math.min(tier, C.ranks.length - 1)];
     var s = "脳汁が " + fmt(juice) + " リットル出た" + (runMode === "doba" ? "（ドバドバモード）" : "") + "\n" + chain + "連鎖・" + C.tiers[tier].name + "\nドパガキ度：" + R.rank + "\n#脳汁ドバドバ\nhttps://gunhana.com/noujiru/";
-    window.open("https://x.com/intent/post?text=" + encodeURIComponent(s), "_blank", "noopener");
+    window.open("https://x.com/intent/post?text=" + encodeURIComponent(T(s)), "_blank", "noopener");
   });
 
   // ---------- 月額メンバーのおまけ：えらぶ画面 ----------
